@@ -1,8 +1,32 @@
+import os
+
 from flask import Flask, jsonify
 
+from models import db
 
-def create_app():
+
+def create_app(test_config=None):
     app = Flask(__name__)
+
+    database_url = os.environ.get("DATABASE_URL", "sqlite:///dealflow.db")
+    # Use the psycopg driver for PostgreSQL connection URLs.
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgres://"):]
+    elif database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+    if test_config:
+        app.config.update(test_config)
+
+    db.init_app(app)
+
+    @app.cli.command("init-db")
+    def init_db():
+        db.create_all()
+        print("DealFlow database tables created.")
 
     @app.get("/api/health")
     def health():
