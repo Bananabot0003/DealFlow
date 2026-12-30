@@ -4,7 +4,7 @@ DealFlow is a full-stack buyer's order management application for a small used c
 
 ## Current status
 
-Phase 2: database setup. The React frontend and Flask API are connected, and the basic database models are defined. Authentication and order features will be added in later phases.
+Phase 3: database models and session-based authentication are in place. Order and vehicle forms are coming next.
 
 ## Tech stack
 
@@ -57,7 +57,7 @@ Do not commit the `.env` file. Only the example is tracked.
 | Order | Buyer information, the order owner, vehicle, and basic transaction amounts |
 | Document | References to the order's private attachments |
 
-A user can have many orders, a vehicle can be related to multiple orders, and an order can have multiple document records. Actual login, access control, ID file storage, and calculation logic are not implemented yet.
+A user can have many orders, a vehicle can be related to multiple orders, and an order can have multiple document records. Account registration, login, logout and session checks are implemented. ID file storage, order access control and calculation logic are not implemented yet.
 
 ### Frontend
 
@@ -69,13 +69,19 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The page should show **Backend connected** when Flask is running.
+Open the local URL printed by Vite. Register an employee account or log in. To create an owner account from the backend terminal, run `flask --app app create-owner`. Registration always creates employees.
+
+Flask generates an in-memory development secret if `SECRET_KEY` is absent, so restarting Flask logs users out. Set your own random secret in the local .env file for persistent sessions. Use HTTPS and COOKIE_SECURE=1 in a hosted environment.
 
 ## API routes
 
 | Method | Route | Description |
 | --- | --- | --- |
 | GET | /api/health | Checks if the backend is running |
+| GET | /api/auth/session | Read current user and CSRF token |
+| POST | /api/auth/register | Register an employee account |
+| POST | /api/auth/login | Log in |
+| POST | /api/auth/logout | Log out |
 
 ## Testing
 
@@ -85,7 +91,7 @@ Run `npm run build` from the frontend folder to check the production build.
 
 ## Planned features
 
-- Owner and employee login and permissions
+- Order-level owner and employee permissions
 - Buyer’s order CRUD and vehicle records
 - VIN lookup and ID scanning
 - Automatic transaction calculations and PDF export
