@@ -80,6 +80,13 @@ class Order(db.Model):
     buyer_state = db.Column(db.String(30))
     buyer_zip = db.Column(db.String(15))
     mileage_at_sale = db.Column(db.Integer)
+    co_buyer_name = db.Column(db.String(150))
+    trade_vin = db.Column(db.String(17))
+    trade_year = db.Column(db.Integer)
+    trade_make = db.Column(db.String(60))
+    trade_model = db.Column(db.String(100))
+    trade_mileage = db.Column(db.Integer)
+    trade_lienholder = db.Column(db.String(150))
 
     # The agreed price belongs to this order, not the vehicle inventory record.
     sale_price = db.Column(db.Numeric(12, 2), nullable=False, default=0)
@@ -87,6 +94,11 @@ class Order(db.Model):
     trade_allowance = db.Column(db.Numeric(12, 2), nullable=False, default=0)
     trade_payoff = db.Column(db.Numeric(12, 2), nullable=False, default=0)
     cash_down = db.Column(db.Numeric(12, 2), nullable=False, default=0)
+    tax_amount = db.Column(db.Numeric(12, 2), nullable=False, default=0)
+    title_fees = db.Column(db.Numeric(12, 2), nullable=False, default=0)
+    document_fee = db.Column(db.Numeric(12, 2), nullable=False, default=0)
+    ad_valorem = db.Column(db.Numeric(12, 2), nullable=False, default=0)
+    warranty = db.Column(db.Numeric(12, 2), nullable=False, default=0)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
     updated_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
 

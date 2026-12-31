@@ -5,6 +5,7 @@ from flask import Flask, jsonify
 
 from models import db
 from auth import auth, check_csrf, register_owner_command
+from resources import resources
 
 
 def create_app(test_config=None):
@@ -29,6 +30,7 @@ def create_app(test_config=None):
 
     db.init_app(app)
     app.register_blueprint(auth)
+    app.register_blueprint(resources)
     app.before_request(check_csrf)
     register_owner_command(app)
 
